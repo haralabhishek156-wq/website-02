@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Application Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d2e;
+            --secondary: #f0b429;
+            --accent: #d4af37;
+            --background: #faf9f6;
+            --text: #2d2d2d;
+            --border: #e0ddd6;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #faf9f6 0%, #f5f3ed 100%);
+            color: var(--text);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(26, 77, 46, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 0 1px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease 0.2s both;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .form-section {
+            margin-bottom: 45px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--background);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 4px 12px rgba(26, 77, 46, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #154d2b 100%);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(26, 77, 46, 0.3);
+            display: block;
+            margin: 40px auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(26, 77, 46, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .decorative-line {
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-card {
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Scholarship Application</h1>
+            <p class="subtitle">Complete the form below to apply for our scholarship program</p>
+        </header>
+
+        <div class="form-card">
+            <form id="scholarshipForm">
+                <!-- Student Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Student Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">Date of Birth *</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <textarea id="address" name="address" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" name="state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zipCode">ZIP Code *</label>
+                            <input type="text" id="zipCode" name="zipCode" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decorative-line"></div>
+
+                <!-- Education Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Education Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="currentSchool">Current School/College *</label>
+                            <input type="text" id="currentSchool" name="currentSchool" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradeLevel">Grade/Year Level *</label>
+                            <select id="gradeLevel" name="gradeLevel" required>
+                                <option value="">Select Grade/Year</option>
+                                <option value="9th Grade">9th Grade</option>
+                                <option value="10th Grade">10th Grade</option>
+                                <option value="11th Grade">11th Grade</option>
+                                <option value="12th Grade">12th Grade</option>
+                                <option value="Freshman">College Freshman</option>
+                                <option value="Sophomore">College Sophomore</option>
+                                <option value="Junior">College Junior</option>
+                                <option value="Senior">College Senior</option>
+                                <option value="Graduate">Graduate Student</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="major">Major/Field of Study *</label>
+                            <input type="text" id="major" name="major" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gpa">GPA *</label>
+                            <input type="text" id="gpa" name="gpa" placeholder="e.g., 3.5" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expectedGraduation">Expected Graduation Date *</label>
+                            <input type="month" id="expectedGraduation" name="expectedGraduation" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">Student ID Number *</label>
+                            <input type="text" id="studentId" name="studentId" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decorative-line"></div>
+
+                <!-- Bank Information Section -->
+                <div class="form-section">
+                    <h2 class="section-title">Bank Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accountHolderName">Account Holder Name *</label>
+                            <input type="text" id="accountHolderName" name="accountHolderName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bankName">Bank Name *</label>
+                            <input type="text" id="bankName" name="bankName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accountNumber">Account Number *</label>
+                            <input type="text" id="accountNumber" name="accountNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="routingNumber">Routing Number *</label>
+                            <input type="text" id="routingNumber" name="routingNumber" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="accountType">Account Type *</label>
+                            <select id="accountType" name="accountType" required>
+                                <option value="">Select Account Type</option>
+                                <option value="Checking">Checking</option>
+                                <option value="Savings">Savings</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="branchLocation">Branch Location</label>
+                            <input type="text" id="branchLocation" name="branchLocation">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Application & Download Document</button>
+                
+                <div id="successMessage" class="success-message">
+                    Application submitted successfully! Your document is downloading...
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { Document, Packer, Paragraph, TextRun, AlignmentType } from 'https://cdn.jsdelivr.net/npm/docx@8.5.0/+esm';
+        
+        document.getElementById('scholarshipForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            try {
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData.entries());
+                
+                const children = [];
+                
+                // Title
+                children.push(
+                    new Paragraph({
+                        children: [new TextRun({
+                            text: "SCHOLARSHIP APPLICATION",
+                            bold: true,
+                            size: 36,
+                            font: "Arial"
+                        })],
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 400 }
+                    }),
+                    new Paragraph({
+                        children: [new TextRun({
+                            text: `Application Date: ${new Date().toLocaleDateString()}`,
+                            italics: true,
+                            font: "Arial"
+                        })],
+                        alignment: AlignmentType.CENTER,
+                        spacing: { after: 400 }
+                    })
+                );
+                
+                // Student Information
+                children.push(new Paragraph({
+                    children: [new TextRun({
+                        text: "STUDENT INFORMATION",
+                        bold: true,
+                        size: 28,
+                        font: "Arial",
+                        color: "1a4d2e"
+                    })],
+                    spacing: { before: 300, after: 200 }
+                }));
+                
+                const studentInfo = [
+                    ["Full Name:", data.fullName],
+                    ["Date of Birth:", data.dateOfBirth],
+                    ["Email Address:", data.email],
+                    ["Phone Number:", data.phone],
+                    ["Address:", data.address],
+                    ["City:", data.city],
+                    ["State:", data.state],
+                    ["ZIP Code:", data.zipCode]
+                ];
+                
+                studentInfo.forEach(([label, value]) => {
+                    children.push(new Paragraph({
+                        children: [
+                            new TextRun({
+                                text: label + " ",
+                                bold: true,
+                                font: "Arial",
+                                size: 22
+                            }),
+                            new TextRun({
+                                text: value,
+                                font: "Arial",
+                                size: 22
+                            })
+                        ],
+                        spacing: { after: 120 }
+                    }));
+                });
+                
+                // Education Information
+                children.push(new Paragraph({
+                    children: [new TextRun({
+                        text: "EDUCATION INFORMATION",
+                        bold: true,
+                        size: 28,
+                        font: "Arial",
+                        color: "1a4d2e"
+                    })],
+                    spacing: { before: 400, after: 200 }
+                }));
+                
+                const educationInfo = [
+                    ["Current School/College:", data.currentSchool],
+                    ["Grade/Year Level:", data.gradeLevel],
+                    ["Major/Field of Study:", data.major],
+                    ["GPA:", data.gpa],
+                    ["Expected Graduation:", data.expectedGraduation],
+                    ["Student ID Number:", data.studentId]
+                ];
+                
+                educationInfo.forEach(([label, value]) => {
+                    children.push(new Paragraph({
+                        children: [
+                            new TextRun({
+                                text: label + " ",
+                                bold: true,
+                                font: "Arial",
+                                size: 22
+                            }),
+                            new TextRun({
+                                text: value,
+                                font: "Arial",
+                                size: 22
+                            })
+                        ],
+                        spacing: { after: 120 }
+                    }));
+                });
+                
+                // Bank Information
+                children.push(new Paragraph({
+                    children: [new TextRun({
+                        text: "BANK INFORMATION",
+                        bold: true,
+                        size: 28,
+                        font: "Arial",
+                        color: "1a4d2e"
+                    })],
+                    spacing: { before: 400, after: 200 }
+                }));
+                
+                const bankInfo = [
+                    ["Account Holder Name:", data.accountHolderName],
+                    ["Bank Name:", data.bankName],
+                    ["Account Number:", data.accountNumber],
+                    ["Routing Number:", data.routingNumber],
+                    ["Account Type:", data.accountType],
+                    ["Branch Location:", data.branchLocation || "N/A"]
+                ];
+                
+                bankInfo.forEach(([label, value]) => {
+                    children.push(new Paragraph({
+                        children: [
+                            new TextRun({
+                                text: label + " ",
+                                bold: true,
+                                font: "Arial",
+                                size: 22
+                            }),
+                            new TextRun({
+                                text: value,
+                                font: "Arial",
+                                size: 22
+                            })
+                        ],
+                        spacing: { after: 120 }
+                    }));
+                });
+                
+                // Footer
+                children.push(new Paragraph({
+                    children: [new TextRun({
+                        text: "This application was submitted electronically on " + new Date().toLocaleString(),
+                        italics: true,
+                        size: 20,
+                        font: "Arial"
+                    })],
+                    spacing: { before: 600 },
+                    alignment: AlignmentType.CENTER
+                }));
+                
+                // Create document
+                const doc = new Document({
+                    sections: [{
+                        properties: {
+                            page: {
+                                margin: {
+                                    top: 1440,
+                                    right: 1440,
+                                    bottom: 1440,
+                                    left: 1440
+                                }
+                            }
+                        },
+                        children: children
+                    }]
+                });
+                
+                // Generate and download
+                const blob = await Packer.toBlob(doc);
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `Scholarship_Application_${data.fullName.replace(/\s+/g, '_')}_${Date.now()}.docx`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                
+                // Show success message
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Reset form
+                setTimeout(() => {
+                    e.target.reset();
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 3000);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error generating document: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
